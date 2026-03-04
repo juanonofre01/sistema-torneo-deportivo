@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Tabla de Posiciones</h2>
+
+<table border="1">
+    <tr>
+        <th>Equipo</th>
+        <th>Puntos</th>
+        <th>Jugados</th>
+        <th>GF</th>
+        <th>GC</th>
+    </tr>
+
+    {% for equipo, datos in tabla %}
+    <tr>
+        <td>{{ equipo }}</td>
+        <td>{{ datos.puntos }}</td>
+        <td>{{ datos.jugados }}</td>
+        <td>{{ datos.goles_favor }}</td>
+        <td>{{ datos.goles_contra }}</td>
+    </tr>
+    {% endfor %}
+
+</table>
+
+{% endblock %}

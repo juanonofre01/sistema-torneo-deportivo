@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Registrar Equipo</h2>
+
+<form method="POST">
+    <input type="text" name="nombre" placeholder="Nombre del equipo" required>
+    <button type="submit">Crear</button>
+</form>
+
+<div class="section">
+    <h3>Equipos Registrados</h3>
+    <ul>
+        {% for equipo in equipos %}
+            <li>{{ equipo.nombre }}</li>
+        {% endfor %}
+    </ul>
+</div>
+
+{% endblock %}

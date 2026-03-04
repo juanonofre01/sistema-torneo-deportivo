@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sistema Torneo</title>
+    <style>
+        body { font-family: Arial; margin: 40px; }
+        nav a { margin-right: 20px; text-decoration: none; font-weight: bold; }
+        table, th, td { border: 1px solid black; border-collapse: collapse; padding: 6px; }
+        .section { margin-top: 30px; }
+    </style>
+</head>
+<body>
+
+<h1>🏆 Sistema de Torneo Deportivo</h1>
+
+<nav>
+    <a href="/">Inicio</a>
+    <a href="/equipos">Equipos</a>
+    <a href="/torneo">Torneo</a>
+    <a href="/tabla">Tabla</a>
+</nav>
+
+<hr>
+
+{% block content %}
+{% endblock %}
+
+</body>
+</html>

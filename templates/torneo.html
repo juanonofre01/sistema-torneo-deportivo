@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+
+
+<h2>Generar Torneo</h2>
+
+<form action="/generar_torneo" method="POST">
+    <button type="submit">Generar Enfrentamientos</button>
+</form>
+<hr>
+
+<form action="/guardar_resultados" method="POST">
+
+<table border="1">
+<tr>
+    <th>Local</th>
+    <th>Goles Local</th>
+    <th>Visitante</th>
+    <th>Goles Visitante</th>
+</tr>
+
+{% for partido in partidos %}
+<tr>
+    <td>{{ partido.local_nombre }}</td>
+
+    <td>
+        <input type="number" name="goles_local_{{ partido.id }}" 
+               value="{{ partido.goles_local or 0 }}" min="0">
+    </td>
+
+    <td>{{ partido.visitante_nombre }}</td>
+
+    <td>
+        <input type="number" name="goles_visitante_{{ partido.id }}" 
+               value="{{ partido.goles_visitante or 0 }}" min="0">
+    </td>
+</tr>
+{% endfor %}
+</table>
+
+<br>
+<button type="submit">Guardar Todos los Resultados</button>
+
+</form>
+
+{% endblock %}

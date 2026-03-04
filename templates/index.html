@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Torneo Deportivo</title>
+    <style>
+        body { font-family: Arial; margin: 40px; }
+        h1 { color: darkblue; }
+        table, th, td { border: 1px solid black; border-collapse: collapse; padding: 5px; }
+        table { margin-top: 10px; }
+        input { margin: 3px; }
+        button { margin: 5px; }
+        .section { margin-bottom: 40px; }
+    </style>
+</head>
+<body>
+
+<h1>🏆 Sistema de Torneo Deportivo</h1>
+
+<!-- ================= LOGIN ================= -->
+<div class="section">
+    <h2>🔐 Login Administrador</h2>
+    <form method="POST" action="/login">
+        <input type="text" name="usuario" placeholder="Usuario">
+        <input type="password" name="password" placeholder="Contraseña">
+        <button type="submit">Ingresar</button>
+    </form>
+    <a href="/logout">Cerrar sesión</a>
+</div>
+
+<!-- ================= CREAR EQUIPO ================= -->
+<div class="section">
+    <h2>➕ Registrar Equipo</h2>
+    <form method="POST" action="/crear_equipo">
+        <input type="text" name="nombre" placeholder="Nombre del equipo" required><br>
+
+        <strong>Jugadores:</strong><br>
+        <input type="text" name="jugadores" placeholder="Jugador 1"><br>
+        <input type="text" name="jugadores" placeholder="Jugador 2"><br>
+        <input type="text" name="jugadores" placeholder="Jugador 3"><br>
+        <input type="text" name="jugadores" placeholder="Jugador 4"><br>
+
+        <button type="submit">Crear Equipo</button>
+    </form>
+</div>
+
+<!-- ================= LISTA EQUIPOS ================= -->
+<div class="section">
+    <h2>📋 Equipos Registrados</h2>
+    <ul>
+        {% for equipo in equipos %}
+            <li>{{ equipo.nombre }}</li>
+        {% endfor %}
+    </ul>
+</div>
+
+<!-- ================= GENERAR TORNEO ================= -->
+<div class="section">
+    <h2>⚽ Generar Torneo</h2>
+    <a href="/generar_torneo">
+        <button>Generar Enfrentamientos</button>
+    </a>
+</div>
+
+<!-- ================= PARTIDOS ================= -->
+<div class="section">
+    <h2>📅 Partidos</h2>
+
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Equipo Local</th>
+            <th>Goles Local</th>
+            <th>Goles Visitante</th>
+            <th>Equipo Visitante</th>
+            <th>Registrar Resultado</th>
+        </tr>
+
+        {% for partido in partidos %}
+        <tr>
+            <td>{{ partido.id }}</td>
+            <td>{{ partido.equipo_local }}</td>
+            <td>{{ partido.goles_local }}</td>
+            <td>{{ partido.goles_visitante }}</td>
+            <td>{{ partido.equipo_visitante }}</td>
+            <td>
+                <form method="POST" action="/registrar_resultado/{{ partido.id }}">
+                    <input type="number" name="goles_local" placeholder="GL" required>
+                    <input type="number" name="goles_visitante" placeholder="GV" required>
+                    <button type="submit">Guardar</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+
+<!-- ================= TABLA ================= -->
+<div class="section">
+    <h2>🏅 Tabla de Posiciones</h2>
+    <a href="/tabla" target="_blank">
+        <button>Ver Tabla</button>
+    </a>
+</div>
+
+</body>
+</html>
